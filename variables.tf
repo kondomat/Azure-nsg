@@ -58,7 +58,7 @@ variable "web_subnet_cidr" {
 variable "app_subnet_cidr" {
     description = "App tier"
     type = string
-    default = "10.10.2.0/24"
+    default = "10.10.3.0/24"
 }
 
 variable "flow_log_retention_days" {

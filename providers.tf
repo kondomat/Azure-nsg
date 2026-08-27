@@ -16,7 +16,7 @@ required_providers {
 
 provider "azurerm" {
     features {
-        resources_group{
+        resource_group {
             prevent_deletion_if_contains_resources = false
         }
     }
