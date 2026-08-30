@@ -105,11 +105,11 @@ resource "azurerm_network_security_rule" "app_deny_vnet_inbound" {
 }
 
 resource "azurerm_subnet_network_security_group_association" "web" {
-    subnet_id = azurerm_subnet.web.id
-    network_security_group_id = azurerm_network_security_group.snet_web.id
+  subnet_id                 = azurerm_subnet.web.id
+  network_security_group_id = azurerm_network_security_group.snet_web.id
 }
 
 resource "azurerm_subnet_network_security_group_association" "app" {
-    subnet_id = azurerm_subnet.app.id
-    network_security_group_id = azurerm_network_security_group.snet_app.id 
+  subnet_id                 = azurerm_subnet.app.id
+  network_security_group_id = azurerm_network_security_group.snet_app.id
 }
