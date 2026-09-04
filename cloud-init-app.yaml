@@ -1,0 +1,26 @@
+#cloud-config
+package_update: true
+packages:
+  - python3
+
+write_files:
+  - path: /opt/app/index.html
+    content: |
+      <html><body><h1>nsglab app tier :8080</h1></body></html>
+  - path: /etc/systemd/system/dummyapp.service
+    content: |
+      [Unit]
+      Description=Dummy app tier listener on 8080
+      After=network.target
+
+      [Service]
+      ExecStart=/usr/bin/python3 -m http.server 8080 --directory /opt/app
+      Restart=always
+
+      [Install]
+      WantedBy=multi-user.target
+
+runcmd:
+  - systemctl daemon-reload
+  - systemctl enable dummyapp
+  - systemctl start dummyapp

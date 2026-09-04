@@ -1,0 +1,18 @@
+#cloud-config
+package_update: true
+packages:
+  - nginx
+
+write_files:
+  - path: /var/www/html/index.html
+    content: |
+      <html>
+        <body>
+          <h1>nsglab web tier</h1>
+          <p>If you can read this, the web NSG rules are working.</p>
+        </body>
+      </html>
+
+runcmd:
+  - systemctl enable nginx
+  - systemctl start nginx
