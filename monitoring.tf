@@ -6,7 +6,7 @@ data "azurerm_network_watcher" "main" {
 }
 
 resource "azurerm_storage_account" "flowlogs" {
-  name                            = "sts${var.project_name}flowlogs"
+  name                            = "st${var.project_name}${random_string.storage.result}"
   resource_group_name             = azurerm_resource_group.main.name
   location                        = azurerm_resource_group.main.location
   account_tier                    = "Standard"
@@ -45,6 +45,10 @@ resource "azurerm_storage_management_policy" "flowlogs" {
       }
     }
   }
+
+  lifecycle {
+    ignore_changes = [rule]
+  }
 }
 
 resource "azurerm_log_analytics_workspace" "main" {
@@ -61,30 +65,30 @@ resource "azurerm_log_analytics_workspace" "main" {
 }
 
 resource "azurerm_network_watcher_flow_log" "main" {
-    name = "fl-${var.project_name}"
-    network_watcher_name = data.azurerm_network_watcher.main.name
-    resource_group_name = data.azurerm_network_watcher.main.resource_group_name
-    location = azurerm_resource_group.main.location
+  name                 = "fl-${var.project_name}"
+  network_watcher_name = data.azurerm_network_watcher.main.name
+  resource_group_name  = data.azurerm_network_watcher.main.resource_group_name
+  location             = azurerm_resource_group.main.location
 
-    target_resource_id = azurerm_virtual_network.main.id
-    storage_account_id = azurerm_storage_account.flowlogs.id
+  target_resource_id = azurerm_virtual_network.main.id
+  storage_account_id = azurerm_storage_account.flowlogs.id
+  enabled            = true
+  version            = 2
+
+  retention_policy {
     enabled = true
-    version = 2
-    
-    retention_policy {
-        enabled = true 
-        days = 7
-      }
+    days    = 7
+  }
 
-      traffic_analytics {
-        enabled = true
-        workspace_id = azurerm_log_analytics_workspace.main.workspace_id
-        workspace_region = azurerm_log_analytics_workspace.main.location
-        workspace_resource_id = azurerm_log_analytics_workspace.main.id
-        interval_in_minutes = 60
-      }
+  traffic_analytics {
+    enabled               = true
+    workspace_id          = azurerm_log_analytics_workspace.main.workspace_id
+    workspace_region      = azurerm_log_analytics_workspace.main.location
+    workspace_resource_id = azurerm_log_analytics_workspace.main.id
+    interval_in_minutes   = 60
+  }
 
-      tags = {
-        project = var.project_name
-      }
+  tags = {
+    project = var.project_name
+  }
 }
