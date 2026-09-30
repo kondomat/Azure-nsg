@@ -12,7 +12,7 @@ resource "azurerm_public_ip" "web" {
 }
 
 resource "azurerm_network_interface" "web" {
-  name                = "nice-vm-web"
+  name                = "nic-vm-web"
   location            = azurerm_resource_group.main.location
   resource_group_name = azurerm_resource_group.main.name
 
