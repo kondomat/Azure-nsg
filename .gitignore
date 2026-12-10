@@ -3,3 +3,10 @@ terraform.tfstate.backup
 .terraform/
 terraform.tfvars
 tfplan
+
+*.tfstate
+*.tfstate.*
+*.tfvars
+*.tfplan
+crash.log
+.terraform.tfstate.lock.info
